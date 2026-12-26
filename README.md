@@ -1,14 +1,33 @@
 # Destino Yungas
 
-Guía estática de las Yungas de Jujuy. Lista para Netlify.
+Guía de las Yungas de Jujuy: https://destinoyungas.com
+
+Sitio estático generado por `build.mjs` (Node, sin dependencias). No editar `dist/`: se regenera en cada publicación.
+
+```
+src/site.mjs        dominio, menú y direcciones viejas
+src/layout.mjs      encabezado, pie, SEO (comunes a todas las páginas)
+src/pages/          una página = un archivo
+src/static/         CSS, JS, imágenes, fotos
+build.mjs           genera dist/, sitemap, robots, llms.txt y redirecciones
+```
+
+## Ver en local
+
+`npm start`, y abrir http://localhost:8080
+
+## Agregar una página
+
+1. Crear `src/pages/mi-pagina.html` con su encabezado (`title`, `description`, `nav`, `section`, `related`).
+2. Sumarla al menú en `src/site.mjs`.
+
+El build falla si hay un enlace roto o una página fuera del menú.
+
+## Agregar una foto
+
+En la página: `<foto nombre="santa-ana-1" clase="foto wide" texto="Amanecer sobre las nubes" credito="Nombre">`.
+Después, guardar la imagen como `src/static/fotos/santa-ana-1.webp` (o jpg). Mientras el archivo no exista, la foto no se muestra y el build la lista como pendiente.
 
 ## Publicar
 
-1. [app.netlify.com](https://app.netlify.com) → Add new site → Import from Git
-2. Elegí este repo (`herminemrs-oss/destino-yungas`)
-3. Publish directory: `.` (o dejar vacío)
-4. Deploy
-
-O drag & drop de esta carpeta en [app.netlify.com/drop](https://app.netlify.com/drop)
-
-Luego: Domain settings → Add custom domain (`destinoyungas.com.ar` + `destinoyungas.com`).
+Netlify ejecuta el build y publica `dist/` (ver `netlify.toml`).

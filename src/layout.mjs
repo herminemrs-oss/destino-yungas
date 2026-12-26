@@ -1,0 +1,104 @@
+import { site } from './site.mjs';
+
+export const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const pathOf = (slug) => (slug === 'index' ? '/' : `/${slug}.html`);
+
+const link = (p, current) =>
+  `<a href="${pathOf(p.slug)}"${p.slug === current ? ' aria-current="page"' : ''}>${esc(p.nav)}</a>`;
+
+const header = (page, pages) => `<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">Destino <span>Yungas</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Principal">
+${site.sections.map((s) => `      <details name="menu"${s.id === page.section ? ' class="active"' : ''}>
+        <summary>${s.label}</summary>
+        <div class="submenu">${s.pages.map((slug) => link(pages.get(slug), page.slug)).join('')}</div>
+      </details>`).join('\n')}
+    </nav>
+  </div>
+</header>`;
+
+const footer = (page, pages) => `<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+${site.sections.map((s) => `      <div><h2>${s.label}</h2><ul>${s.pages.map((slug) => `<li>${link(pages.get(slug), page.slug)}</li>`).join('')}</ul></div>`).join('\n')}
+    </div>
+    <p>${site.name} · ${site.tagline}${page.note ? ` · ${esc(page.note)}` : ''}</p>
+  </div>
+</footer>`;
+
+const sectionOf = (page) => site.sections.find((s) => s.id === page.section);
+
+const breadcrumb = (page) => {
+  const s = sectionOf(page);
+  return s ? `<nav class="breadcrumb" aria-label="Ruta"><a href="/">Inicio</a> › <span>${s.label}</span> › <span aria-current="page">${esc(page.nav)}</span></nav>\n` : '';
+};
+
+const related = (page, pages) => `<section class="related">
+  <h2>${page.slug === 'index' ? 'Por dónde empezar' : 'Seguí el camino'}</h2>
+  <div class="cards">
+${page.related.map((slug) => pages.get(slug)).map((p) => `    <a class="card" href="${pathOf(p.slug)}"><h3>${esc(p.nav)}</h3><p>${esc(p.description)}</p></a>`).join('\n')}
+  </div>
+</section>`;
+
+const jsonLd = (page) => {
+  const url = site.url + pathOf(page.slug);
+  const graph = [];
+  if (page.schema === 'WebSite') {
+    graph.push({ '@type': 'WebSite', name: site.name, url, description: page.description, inLanguage: site.lang });
+  } else if (page.schema) {
+    graph.push({ '@type': page.schema, name: page.nav, url, description: page.description, address: { '@type': 'PostalAddress', addressRegion: 'Jujuy', addressCountry: 'AR' } });
+  }
+  if (page.section) {
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: page.nav, item: url },
+    ] });
+  }
+  if (!graph.length) return '';
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">${json}</script>`;
+};
+
+export function render(page, pages) {
+  const url = site.url + pathOf(page.slug);
+  const seo = page.slug === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">
+<meta property="og:type" content="${page.slug === 'index' ? 'website' : 'article'}">
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="${esc(page.title)}">
+<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${site.url}${page.image}">
+<meta name="twitter:card" content="summary_large_image">
+${jsonLd(page)}`;
+  return `<!DOCTYPE html>
+<html lang="${site.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(page.title)}</title>
+<meta name="description" content="${esc(page.description)}">
+${seo}
+<meta name="theme-color" content="#FAF2E3">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;1,9..144,560&amp;family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/brand.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+${header(page, pages)}
+<main class="wrap prose" id="contenido">
+${breadcrumb(page)}${page.body}
+${related(page, pages)}
+</main>
+${footer(page, pages)}
+<script src="/js/site.js" defer></script>
+</body>
+</html>
+`;
+}

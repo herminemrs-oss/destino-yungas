@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://destinoyungas.com.ar/sitemap.xml
