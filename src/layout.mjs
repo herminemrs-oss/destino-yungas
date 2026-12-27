@@ -8,6 +8,16 @@ const icon = (name) => {
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
 };
 
+// Ficha larga: los seis datos más útiles a la vista, el resto detrás de «Ver más».
+const FIRST = ['Temporada', 'Guía', 'Precio', 'Entrada', 'Tiempo total', 'Duración', 'Subida al mirador', 'Dificultad', 'Acceso', 'Horario', 'Senderos', 'Base más cercana'];
+const rank = (row) => (FIRST.indexOf(row.match(/<dt>(.*?)<\/dt>/)[1]) + 1) || 99;
+const withMore = (html) => html.replace(/<dl class="ficha">([\s\S]*?)<\/dl>/, (dl, inner) => {
+  const rows = inner.match(/<dt>.*?<\/dt><dd>.*?<\/dd>/g);
+  if (rows.length < 8) return dl;
+  const sorted = rows.toSorted((a, b) => rank(a) - rank(b));
+  return `<div class="plegable"><dl class="ficha" id="ficha">\n${sorted.join('\n')}\n</dl><button class="ver-mas" type="button" aria-expanded="false" aria-controls="ficha">Ver más</button></div>`;
+});
+
 // Ficha y enlaces: icono, título y dato.
 const withIcons = (html) => html
   .replace(/<dt>(.*?)<\/dt>(<dd>.*?<\/dd>)/g, (_, label, dd) => `<div class="dato"><dt>${icon(label)}${label}</dt>${dd}</div>`)
@@ -118,7 +128,7 @@ ${seo}
 <a class="skip" href="#contenido">Ir al contenido</a>
 ${header(page, pages)}
 <main class="wrap prose" id="contenido">
-${breadcrumb(page)}${withIcons(withIndex(page))}
+${breadcrumb(page)}${withIcons(withMore(withIndex(page)))}
 ${related(page, pages)}
 </main>
 ${footer(page, pages)}

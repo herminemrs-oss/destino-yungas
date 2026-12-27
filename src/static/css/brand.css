@@ -69,6 +69,12 @@ a[href^="https://wa.me"] { white-space: nowrap; }
 .ficha dt, .enlaces strong { font-weight: 650; display: block; }
 .ficha dd { margin: 0; }
 .prose .enlaces li { margin: 0; }
+.plegable { margin: 1.8rem 0; padding: 1.7rem 0; border-block: 1px solid var(--line); }
+.plegable .ficha { margin: 0; padding: 0; border: 0; }
+.ver-mas { display: none; margin-top: 1.5rem; font: 550 0.95rem var(--font); color: var(--ink); background: var(--white); border: 1px solid #D4D4D2; border-radius: 999px; padding: 0.7rem 1.4rem; cursor: pointer; }
+.ver-mas:hover { background: var(--soft); }
+.js .ver-mas { display: inline-block; }
+.js .plegable:not(.abierta) .dato:nth-child(n+7) { display: none; }
 
 /* Bloques */
 .foto { margin: 1.8rem 0; max-width: var(--text); }

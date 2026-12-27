@@ -18,3 +18,12 @@ document.addEventListener('keydown', (e) => {
   if (open) { open.open = false; open.querySelector('summary').focus(); }
   else if (menu.classList.contains('open')) { setMenu(false); btn.focus(); }
 });
+
+document.querySelectorAll('.ver-mas').forEach((btn) => btn.addEventListener('click', () => {
+  const open = btn.parentElement.classList.toggle('abierta');
+  btn.setAttribute('aria-expanded', open);
+  btn.textContent = open ? 'Ver menos' : 'Ver más';
+  if (open) return;
+  const top = btn.parentElement.getBoundingClientRect().top;
+  if (top < 0) btn.parentElement.scrollIntoView({ block: 'center' });
+}));
