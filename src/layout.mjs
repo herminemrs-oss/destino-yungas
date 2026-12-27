@@ -42,13 +42,21 @@ ${page.related.map((slug) => pages.get(slug)).map((p) => `    <a class="card" hr
   </div>
 </section>`;
 
+// Índice de las páginas largas de Lugares, justo después de la ficha.
+const withIndex = (page) => {
+  const h2 = [...page.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
+  if (page.section !== 'lugares' || h2.length < 6) return page.body;
+  return page.body.replace('</dl>', `</dl>
+<details class="indice"><summary>En esta página</summary><ul>${h2.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></details>`);
+};
+
 const jsonLd = (page) => {
   const url = site.url + pathOf(page.slug);
   const graph = [];
   if (page.schema === 'WebSite') {
     graph.push({ '@type': 'WebSite', name: site.name, url, description: page.description, inLanguage: site.lang });
   } else if (page.schema) {
-    graph.push({ '@type': page.schema, name: page.nav, url, description: page.description, address: { '@type': 'PostalAddress', addressRegion: 'Jujuy', addressCountry: 'AR' } });
+    graph.push({ '@type': page.schema, name: page.nav, url, description: page.description, address: { '@type': 'PostalAddress', addressRegion: 'Jujuy', addressCountry: 'AR' }, ...(page.points[0]?.n === 1 && { geo: { '@type': 'GeoCoordinates', latitude: page.points[0].lat, longitude: page.points[0].lng } }) });
   }
   if (page.section) {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: [
@@ -99,11 +107,11 @@ ${seo}
 <a class="skip" href="#contenido">Ir al contenido</a>
 ${header(page, pages)}
 <main class="wrap prose" id="contenido">
-${breadcrumb(page)}${page.body}
+${breadcrumb(page)}${withIndex(page)}
 ${related(page, pages)}
 </main>
 ${footer(page, pages)}
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js" defer></script>${page.points.length ? '\n<script src="/js/mapa.js" defer></script>' : ''}
 </body>
 </html>
 `;

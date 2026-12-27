@@ -39,3 +39,12 @@ Después, guardar la imagen como `src/static/fotos/santa-ana-1.webp` (o jpg). Mi
 ## Publicar
 
 Netlify ejecuta el build y publica `dist/` (ver `netlify.toml`).
+
+## Modelo de página de lugar
+
+Orden: título y bajada, ficha (con «Base más cercana»), foto, visita, ¿Es para mí?, Cómo llegar (con mapa), Dormir y comer, Consejos, Preguntas frecuentes, guías y Para saber más. Las partes sin contenido se omiten.
+
+- `<mapa>` y `<enlaces>`, solos en su línea, toman los puntos GPS y los enlaces de `src/data/lugares.json`.
+- Un punto lleva `lat` y `lng`; si todavía no se conocen, `buscar` genera un enlace de búsqueda en Google Maps y el punto no aparece en el mapa. El primer punto es el lugar mismo (se usa en los datos estructurados).
+- El mapa usa Leaflet (`src/static/vendor/leaflet`) y OpenStreetMap, sin clave. Coordenadas © colaboradores de OpenStreetMap.
+- «En esta página» se genera solo en los lugares con seis títulos o más.

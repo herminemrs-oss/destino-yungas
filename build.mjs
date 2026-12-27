@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/site.mjs';
 import { directory, linkContacts } from './src/contacts.mjs';
+import { map, links, pointsOf } from './src/places.mjs';
 import { toMarkdown } from './src/markdown.mjs';
 import { render, pathOf, esc } from './src/layout.mjs';
 
@@ -34,6 +35,8 @@ function expandPhotos(page) {
   page.image ??= '/img/og.png';
 }
 
+const slugify = (t) => t.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function readPage(file) {
   const slug = path.basename(file, '.html');
   const m = fs.readFileSync(path.join(PAGES, file), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -46,7 +49,10 @@ function readPage(file) {
   for (const key of ['title', 'description', 'nav']) if (!page[key]) errors.push(`${file}: falta "${key}"`);
   page.body = page.body.replace(/^<directorio lugar="([\w-]+)"(?: tipo="(\w+)")?>$/gm, (_, place, type) => directory(place, type));
   if (page.body.includes('<directorio')) errors.push(`${file}: etiqueta <directorio> mal escrita`);
+  page.body = page.body.replace(/^<mapa>$/m, () => map(slug)).replace(/^<enlaces>$/m, () => links(slug));
+  page.points = pointsOf(slug);
   page.body = linkContacts(page.body);
+  page.body = page.body.replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2 id="${slugify(t)}">${t}</h2>`);
   page.related = (page.related ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   page.body = page.body.replace(/href="([\w-]+)\.html(#[^"]*)?"/g, (_, s, hash = '') => `href="${pathOf(s)}${hash}"`);
   return page;

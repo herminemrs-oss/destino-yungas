@@ -1,0 +1,133 @@
+{
+  "termas-rio-jordan": {
+    "puntos": [
+      {
+        "nombre": "Termas del Río Jordán",
+        "lat": -23.66475,
+        "lng": -64.9539,
+        "nota": "Se llega solo a pie o a caballo, con guía."
+      },
+      {
+        "nombre": "San Francisco, pueblo base",
+        "lat": -23.62244,
+        "lng": -64.94935,
+        "nota": "Oficina de turismo, guías, hospedajes y comedores."
+      }
+    ],
+    "enlaces": [
+      {
+        "tipo": "Turismo de Jujuy",
+        "nombre": "Termas de Jordán en Viví Jujuy",
+        "url": "https://www.vivijujuy.com.ar/turismo/termas-de-jordan/"
+      },
+      {
+        "tipo": "Turismo de Argentina",
+        "nombre": "Termas del Río Jordán en argentina.travel",
+        "url": "https://www.argentina.travel/en/activities/rio-jordan-hot-springs"
+      },
+      {
+        "tipo": "Instagram",
+        "nombre": "@jujuyyungas",
+        "url": "https://www.instagram.com/jujuyyungas/"
+      }
+    ]
+  },
+  "parque-nacional-calilegua": {
+    "puntos": [
+      {
+        "nombre": "Aguas Negras: Centro de Visitantes",
+        "lat": -23.75922,
+        "lng": -64.85017,
+        "nota": "Registro e información. Senderos 1, 2 y 11."
+      },
+      {
+        "nombre": "Camping Aguas Negras",
+        "lat": -23.76177,
+        "lng": -64.85078
+      },
+      {
+        "nombre": "Mesada de las Colmenas",
+        "lat": -23.70032,
+        "lng": -64.86628,
+        "nota": "Área de descanso con vista. Sendero 6, El Negrito."
+      },
+      {
+        "nombre": "Bosque del Cielo",
+        "lat": -23.68134,
+        "lng": -64.90143,
+        "nota": "Sendero 9 y mirador, a 1.700 metros."
+      },
+      {
+        "nombre": "Pueblo de Calilegua",
+        "lat": -23.77423,
+        "lng": -64.77019
+      },
+      {
+        "nombre": "Libertador General San Martín",
+        "lat": -23.80933,
+        "lng": -64.79217,
+        "nota": "Terminal del colectivo."
+      }
+    ],
+    "enlaces": [
+      {
+        "tipo": "Instagram",
+        "nombre": "@pncalilegua",
+        "url": "https://www.instagram.com/pncalilegua/"
+      },
+      {
+        "tipo": "Tarifas oficiales",
+        "nombre": "Parques Nacionales, derechos de acceso",
+        "url": "https://www.argentina.gob.ar/parquesnacionales/tarifas"
+      },
+      {
+        "tipo": "Flora y fauna",
+        "nombre": "Sistema de Información de Biodiversidad",
+        "url": "https://sib.gob.ar/index.php/areas-protegidas/parque-nacional-calilegua"
+      },
+      {
+        "tipo": "Turismo de Jujuy",
+        "nombre": "Parque Nacional Calilegua en Viví Jujuy",
+        "url": "https://www.vivijujuy.com.ar/turismo/parque-nacional-calilegua/"
+      }
+    ]
+  },
+  "las-lancitas": {
+    "puntos": [
+      {
+        "nombre": "Mirador El Mangrullo",
+        "buscar": "Mirador El Mangrullo, Palma Sola, Jujuy",
+        "nota": "Buscar en Google Maps."
+      },
+      {
+        "nombre": "Ecoportal de Piedra",
+        "lat": -24.09944,
+        "lng": -64.39893,
+        "nota": "Cabañas, comidas y guías."
+      },
+      {
+        "nombre": "El Fuerte",
+        "lat": -24.2613,
+        "lng": -64.41573,
+        "nota": "Pueblo gaucho, sobre la misma ruta."
+      }
+    ],
+    "enlaces": [
+      {
+        "tipo": "Alojamiento y guías",
+        "nombre": "Ecoportal de Piedra",
+        "url": "https://ecoportaldepiedra.com"
+      },
+      {
+        "tipo": "Instagram",
+        "nombre": "@ecoportaldepiedra",
+        "url": "https://www.instagram.com/ecoportaldepiedra/"
+      },
+      {
+        "tipo": "Prensa",
+        "nombre": "El Mangrullo, en El Tribuno de Jujuy",
+        "url": "https://eltribunodejujuy.com/informacion-general/2024-12-25-23-58-0-habilitan-el-mangrullo-en-la-reserva-provincial-las-lancitas"
+      }
+    ]
+  }
+}
