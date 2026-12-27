@@ -8,11 +8,16 @@ Deux marques, une famille visuelle.
 | Logo | Destino *Yungas* | Finca La Fé |
 | Site | destinoyungas.com.ar | finca-lafe.com |
 
-## Palette
+## Site Destino Yungas
 
-- Crème `#FAF2E3`
-- Or `#F6DE88`
-- Forêt `#4F6B3A`
-- Olive `#2A3226`
+Style sobre, inspiré des applications de voyage : fond blanc, texte noir, beaucoup d'air, filets fins.
 
-Titres Fraunces, corps Outfit.
+- Blanc `#FFFFFF`, gris clair `#F5F5F4`, filets `#E6E6E4`
+- Texte `#171717`, texte secondaire `#6B6B6B`
+- Forêt `#4F6B3A` : seulement pour « Yungas » dans le logo
+
+Police unique : Inter. Icônes : Lucide, trait fin. Fiche pratique : icône, titre en gras, information dessous.
+
+## Ancienne palette (guide PDF)
+
+Crème `#FAF2E3`, or `#F6DE88`, forêt `#4F6B3A`, olive `#2A3226`. Titres Fraunces, corps Outfit.

@@ -1,4 +1,17 @@
+import fs from 'node:fs';
 import { site } from './site.mjs';
+
+// Dibujos de Lucide (licencia ISC), uno por título de ficha.
+const icons = JSON.parse(fs.readFileSync(new URL('./data/iconos.json', import.meta.url), 'utf8'));
+const icon = (name) => {
+  if (!icons[name]) throw new Error(`iconos.json: falta el icono de "${name}"`);
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
+};
+
+// Ficha y enlaces: icono, título y dato.
+const withIcons = (html) => html
+  .replace(/<dt>(.*?)<\/dt>(<dd>.*?<\/dd>)/g, (_, label, dd) => `<div class="dato"><dt>${icon(label)}${label}</dt>${dd}</div>`)
+  .replace(/<ul class="enlaces">[\s\S]*?<\/ul>/g, (ul) => ul.replace(/<li><strong>(.*?):<\/strong> /g, (_, t) => `<li class="dato">${icon('enlace')}<strong>${t}</strong>`));
 
 export const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const pathOf = (slug) => (slug === 'index' ? '/' : `/${slug}.html`);
@@ -95,11 +108,9 @@ ${jsonLd(page)}`;
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 ${seo}
-<meta name="theme-color" content="#FAF2E3">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;1,9..144,560&amp;family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/brand.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -107,7 +118,7 @@ ${seo}
 <a class="skip" href="#contenido">Ir al contenido</a>
 ${header(page, pages)}
 <main class="wrap prose" id="contenido">
-${breadcrumb(page)}${withIndex(page)}
+${breadcrumb(page)}${withIcons(withIndex(page))}
 ${related(page, pages)}
 </main>
 ${footer(page, pages)}
