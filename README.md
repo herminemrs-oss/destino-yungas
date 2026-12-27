@@ -42,10 +42,16 @@ Netlify ejecuta el build y publica `dist/` (ver `netlify.toml`).
 
 ## Modelo de página de lugar
 
-Orden: título y bajada, ficha (Temporada, Entrada, Tiempo total, Dificultad, Acceso, Base más cercana; sin contacto), foto, visita, ¿Es para mí?, Cómo llegar (con mapa), Dormir y comer, Consejos, Preguntas frecuentes, guías y Contacto y enlaces. Las partes sin contenido se omiten.
+Orden: foto de portada (`clase="foto portada"`), título, ubicación y tres pestañas. Cada pestaña empieza con `<parte nombre="…">`, solo en su línea:
+
+- **Resumen:** bajada, ficha (Temporada, Entrada, Tiempo total, Dificultad, Acceso, Base más cercana; sin contacto) y ¿Es para mí?
+- **Detalles:** la visita, Cómo llegar (con mapa), Dormir y comer, Consejos y Preguntas frecuentes.
+- **Contactos:** contacto y enlaces, guías y hospedajes.
+
+Las partes sin contenido se omiten. Un enlace a una sección (`#guias`) abre sola la pestaña que la contiene.
 
 - `<mapa>` y `<enlaces>`, solos en su línea, toman los puntos GPS y los enlaces de `src/data/lugares.json`.
 - Un punto lleva `lat` y `lng`; si todavía no se conocen, `buscar` genera un enlace de búsqueda en Google Maps y el punto no aparece en el mapa. El primer punto es el lugar mismo (se usa en los datos estructurados).
 - El mapa usa Leaflet (`src/static/vendor/leaflet`) y OpenStreetMap, sin clave. Coordenadas © colaboradores de OpenStreetMap.
 - Una ficha de ocho datos o más muestra seis y el botón «Ver más» (orden en `src/layout.mjs`). Cada título de ficha necesita su icono en `src/data/iconos.json`.
-- «En esta página» se genera solo en los lugares con seis títulos o más.
+- «En esta sección» se genera solo en las pestañas con seis títulos o más.

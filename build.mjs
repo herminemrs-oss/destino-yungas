@@ -19,6 +19,11 @@ function photoFile(name) {
     .find((p) => fs.existsSync(path.join(STATIC, p)));
 }
 
+const caption = ({ clase, texto, credito }) => {
+  const text = [clase.includes('portada') ? '' : texto, credito && `Foto: ${credito}`].filter(Boolean).join(' · ');
+  return text && `<figcaption>${text}</figcaption>`;
+};
+
 // <foto nombre="x" clase="foto wide" texto="…" credito="…"> → <figure>, o nada si la foto todavía no está.
 function expandPhotos(page) {
   page.body = page.body.replace(/^[ \t]*<foto ([^>]*)>\n?/gm, (_, raw) => {
@@ -30,7 +35,7 @@ function expandPhotos(page) {
     }
     const first = !page.image;
     page.image ??= src;
-    return `<figure class="${a.clase}"><img src="${src}" alt="${a.texto}"${first ? '' : ' loading="lazy"'}><figcaption>${a.texto}${a.credito ? ` · Foto: ${a.credito}` : ''}</figcaption></figure>\n`;
+    return `<figure class="${a.clase}"><img src="${src}" alt="${a.texto}"${first ? '' : ' loading="lazy"'}>${caption(a)}</figure>\n`;
   });
   page.image ??= '/img/og.png';
 }

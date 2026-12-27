@@ -65,12 +65,21 @@ ${page.related.map((slug) => pages.get(slug)).map((p) => `    <a class="card" hr
   </div>
 </section>`;
 
-// Índice de las páginas largas de Lugares, justo después de la ficha.
-const withIndex = (page) => {
-  const h2 = [...page.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
-  if (page.section !== 'lugares' || h2.length < 6) return page.body;
-  return page.body.replace('</dl>', `</dl>
-<details class="indice"><summary>En esta página</summary><ul>${h2.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></details>`);
+// Índice de una parte larga.
+const withIndex = (html) => {
+  const h2 = [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
+  if (h2.length < 6) return html;
+  return `<details class="indice"><summary>En esta sección</summary><ul>${h2.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></details>
+${html}`;
+};
+
+// Pestañas: cada <parte nombre="…"> del texto es un panel. Sin JavaScript, los paneles se leen uno debajo del otro.
+const withTabs = (html) => {
+  const [head, ...parts] = html.split(/^<parte nombre="([^"]+)">\n/m);
+  if (!parts.length) return html;
+  const tabs = parts.filter((_, i) => i % 2 === 0).map((name, i) => ({ name, id: `parte-${name.toLowerCase()}`, html: parts[i * 2 + 1] }));
+  return `${head}<div class="pestanas" role="tablist" aria-label="Secciones">${tabs.map((t, i) => `<button type="button" role="tab" id="tab-${t.id}" aria-controls="${t.id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t.name}</button>`).join('')}</div>
+${tabs.map((t, i) => `<div class="panel${i ? '' : ' activo'}" role="tabpanel" id="${t.id}" aria-labelledby="tab-${t.id}">\n${withIndex(t.html)}</div>`).join('\n')}`;
 };
 
 const jsonLd = (page) => {
@@ -128,7 +137,7 @@ ${seo}
 <a class="skip" href="#contenido">Ir al contenido</a>
 ${header(page, pages)}
 <main class="wrap prose" id="contenido">
-${breadcrumb(page)}${withIcons(withMore(withIndex(page)))}
+${/<parte |foto portada/.test(page.body) ? '' : breadcrumb(page)}${withIcons(withMore(withTabs(page.body)))}
 ${related(page, pages)}
 </main>
 ${footer(page, pages)}
