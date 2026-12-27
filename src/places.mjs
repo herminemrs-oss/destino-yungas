@@ -22,6 +22,6 @@ export function links(slug) {
   const items = data[slug]?.enlaces;
   if (!items?.length) throw new Error(`lugares.json: faltan los enlaces de ${slug}`);
   return `<ul class="enlaces">
-${items.map((l) => `<li><strong>${esc(l.tipo)}:</strong> <a href="${esc(l.url)}" rel="noopener">${esc(l.nombre)}</a></li>`).join('\n')}
+${items.map((l) => `<li><strong>${esc(l.tipo)}:</strong> ${l.url ? `<a href="${esc(l.url)}" rel="noopener">${esc(l.nombre)}</a>` : esc(l.nombre)}</li>`).join('\n')}
 </ul>`;
 }

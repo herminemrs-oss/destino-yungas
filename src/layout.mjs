@@ -9,7 +9,7 @@ const icon = (name) => {
 };
 
 // Ficha larga: los seis datos más útiles a la vista, el resto detrás de «Ver más».
-const FIRST = ['Temporada', 'Guía', 'Precio', 'Entrada', 'Tiempo total', 'Duración', 'Subida al mirador', 'Dificultad', 'Acceso', 'Horario', 'Senderos', 'Base más cercana'];
+const FIRST = ['Temporada', 'Entrada', 'Tiempo total', 'Dificultad', 'Acceso', 'Base más cercana', 'Guía', 'Horario'];
 const rank = (row) => (FIRST.indexOf(row.match(/<dt>(.*?)<\/dt>/)[1]) + 1) || 99;
 const withMore = (html) => html.replace(/<dl class="ficha">([\s\S]*?)<\/dl>/, (dl, inner) => {
   const rows = inner.match(/<dt>.*?<\/dt><dd>.*?<\/dd>/g);
@@ -21,7 +21,7 @@ const withMore = (html) => html.replace(/<dl class="ficha">([\s\S]*?)<\/dl>/, (d
 // Ficha y enlaces: icono, título y dato.
 const withIcons = (html) => html
   .replace(/<dt>(.*?)<\/dt>(<dd>.*?<\/dd>)/g, (_, label, dd) => `<div class="dato"><dt>${icon(label)}${label}</dt>${dd}</div>`)
-  .replace(/<ul class="enlaces">[\s\S]*?<\/ul>/g, (ul) => ul.replace(/<li><strong>(.*?):<\/strong> /g, (_, t) => `<li class="dato">${icon('enlace')}<strong>${t}</strong>`));
+  .replace(/<ul class="enlaces">[\s\S]*?<\/ul>/g, (ul) => ul.replace(/<li><strong>(.*?):<\/strong> /g, (_, t) => `<li class="dato">${icon(t === 'Contacto' ? t : 'enlace')}<strong>${t}</strong>`));
 
 export const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const pathOf = (slug) => (slug === 'index' ? '/' : `/${slug}.html`);

@@ -16,6 +16,10 @@
     ],
     "enlaces": [
       {
+        "tipo": "Contacto",
+        "nombre": "Oficina de Turismo de San Francisco, en Facebook: Turismo San Francisco"
+      },
+      {
         "tipo": "Turismo de Jujuy",
         "nombre": "Termas de Jordán en Viví Jujuy",
         "url": "https://www.vivijujuy.com.ar/turismo/termas-de-jordan/"
@@ -70,6 +74,10 @@
       }
     ],
     "enlaces": [
+      {
+        "tipo": "Contacto",
+        "nombre": "+54 9 3886 57-8465 (WhatsApp)"
+      },
       {
         "tipo": "Instagram",
         "nombre": "@pncalilegua",
