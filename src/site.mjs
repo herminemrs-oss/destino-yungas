@@ -6,7 +6,7 @@ export const site = {
   lang: 'es-AR',
   sections: [
     { id: 'descubrir', label: 'Descubrir', pages: ['que-son-las-yungas', 'comunidades', 'artesania', 'gastronomia', 'fiestas', 'fauna'] },
-    { id: 'lugares', label: 'Lugares', pages: ['parque-nacional-calilegua', 'san-francisco', 'termas-rio-jordan', 'fuente-del-jaguar', 'santa-ana', 'qhapaq-nan', 'caspala', 'el-fuerte', 'las-lancitas', 'finca-la-fe'] },
+    { id: 'lugares', label: 'Lugares', pages: ['parque-nacional-calilegua', 'san-francisco', 'termas-rio-jordan', 'fuente-del-jaguar', 'santa-ana', 'qhapaq-nan', 'caspala', 'el-fuerte', 'las-lancitas', 'ecoportal-de-piedra', 'finca-la-fe'] },
     { id: 'viajar', label: 'Qué hacer', pages: ['actividades', 'itinerarios'] },
     { id: 'organizar', label: 'Organizar', pages: ['mejor-epoca', 'como-llegar', 'alojamiento', 'presupuesto', 'precauciones', 'directorio'] },
   ],

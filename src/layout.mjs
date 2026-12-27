@@ -56,6 +56,12 @@ const jsonLd = (page) => {
       { '@type': 'ListItem', position: 2, name: page.nav, item: url },
     ] });
   }
+  const faq = [...page.body.matchAll(/<summary>(.*?)<\/summary>([\s\S]*?)<\/details>/g)];
+  if (faq.length) {
+    graph.push({ '@type': 'FAQPage', mainEntity: faq.map(([, q, a]) => ({
+      '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '').trim() },
+    })) });
+  }
   if (!graph.length) return '';
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;

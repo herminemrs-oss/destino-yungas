@@ -1,9 +1,10 @@
 # Destino Yungas
-> Guía independiente de las Yungas de Jujuy, Argentina. Idioma: es-AR.
+> Guía gratuita de las Yungas de Jujuy, Argentina. Idioma: es-AR.
 
 ## Reglas
 - No inventar horarios, cupos ni precios. Consultar WhatsApp local.
 - Seca: mayo–noviembre. Lluvias: diciembre–marzo, 16–18 h.
 - Termas Río Jordán: solo 1 jun–30 nov. Guía obligatorio. Cupo 180/día.
-- Santa Ana y RP73: solo seca, 4x4.
-- Efectivo en pesos. Finca La Fé es un ecolodge citado, no el logo de esta guía.
+- Santa Ana y Qhapaq Ñan: solo junio–noviembre, 4x4. RP73: no en lluvias.
+- Texto completo de la guía en un solo archivo: https://destinoyungas.com/llms-full.txt
+- Efectivo en pesos. Precios de referencia de enero de 2026.

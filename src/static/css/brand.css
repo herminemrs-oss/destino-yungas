@@ -87,6 +87,21 @@ main { padding-top: 1.6rem; }
 .foto.wide { max-width: none; }
 .foto img { width: 100%; max-height: 70vh; object-fit: cover; border-radius: var(--radius); }
 .foto figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; }
+.tabla { overflow-x: auto; margin: 1rem 0 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.tabla tr:last-child td { border-bottom: 0; }
+.ficha {
+  display: grid; grid-template-columns: 8.5rem 1fr; margin: 1.4rem 0;
+  background: #fff8e6; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 1.15rem;
+}
+.ficha dt, .ficha dd { margin: 0; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.ficha dt { font-weight: 600; color: var(--forest); }
+.ficha dt:last-of-type, .ficha dd:last-of-type { border-bottom: 0; }
+.prose li { max-width: 42rem; margin-bottom: 0.35rem; }
+.contactos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.6rem; }
+.contactos li { margin: 0; padding: 0.7rem 0.9rem; background: var(--white); border: 1px solid var(--line); border-radius: 10px; font-size: 0.97rem; overflow-wrap: anywhere; }
+a[href^="https://wa.me"] { white-space: nowrap; }
+.fact, .warn { margin: 1.2rem 0; }
+[id] { scroll-margin-top: 5.5rem; }
 .related { margin-top: 3rem; }
 .related .card { text-decoration: none; color: var(--ink); font-weight: 400; }
 .related .card:hover { border-color: var(--moss); }
@@ -169,4 +184,5 @@ th { background: var(--paper); font-weight: 600; }
   .submenu { position: static; padding: 0 0 0.8rem; background: none; border: 0; box-shadow: none; }
   .submenu a { padding: 0.6rem 0.8rem; }
   th, td { padding: 0.6rem 0.5rem; }
+  .ficha { grid-template-columns: 6.2rem 1fr; padding: 0.4rem 0.9rem; }
 }

@@ -9,6 +9,7 @@ src/site.mjs        dominio, menú y direcciones viejas
 src/layout.mjs      encabezado, pie, SEO (comunes a todas las páginas)
 src/pages/          una página = un archivo
 src/static/         CSS, JS, imágenes, fotos
+src/data/directorio.json   contactos (hospedajes, guías, turismo)
 build.mjs           genera dist/, sitemap, robots, llms.txt y redirecciones
 ```
 
@@ -22,6 +23,13 @@ build.mjs           genera dist/, sitemap, robots, llms.txt y redirecciones
 2. Sumarla al menú en `src/site.mjs`.
 
 El build falla si hay un enlace roto o una página fuera del menú.
+
+## Contactos
+
+Se editan una sola vez en `src/data/directorio.json`. En una página, `<directorio lugar="santa-ana" tipo="guias">` inserta la lista. Sin `tipo`, el lugar completo.
+Los teléfonos `+54 9 …`, los `@usuarios` y los sitios citados se convierten solos en enlaces.
+
+El build también genera `llms.txt` y `llms-full.txt` (toda la guía en texto, para asistentes de IA).
 
 ## Agregar una foto
 

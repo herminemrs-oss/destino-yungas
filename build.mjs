@@ -2,6 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/site.mjs';
+import { directory, linkContacts } from './src/contacts.mjs';
+import { toMarkdown } from './src/markdown.mjs';
 import { render, pathOf, esc } from './src/layout.mjs';
 
 const root = import.meta.dirname;
@@ -42,6 +44,9 @@ function readPage(file) {
     page[line.slice(0, i).trim()] = line.slice(i + 1).trim();
   }
   for (const key of ['title', 'description', 'nav']) if (!page[key]) errors.push(`${file}: falta "${key}"`);
+  page.body = page.body.replace(/^<directorio lugar="([\w-]+)"(?: tipo="(\w+)")?>$/gm, (_, place, type) => directory(place, type));
+  if (page.body.includes('<directorio')) errors.push(`${file}: etiqueta <directorio> mal escrita`);
+  page.body = linkContacts(page.body);
   page.related = (page.related ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   page.body = page.body.replace(/href="([\w-]+)\.html(#[^"]*)?"/g, (_, s, hash = '') => `href="${pathOf(s)}${hash}"`);
   return page;
@@ -56,6 +61,9 @@ for (const p of pages.values()) {
   if (!['index', '404'].includes(p.slug) && inMenu.get(p.slug) !== p.section) errors.push(`${p.slug}: no está en la sección "${p.section}" del menú`);
   for (const r of p.related) if (!pages.has(r)) errors.push(`${p.slug}: related "${r}" no existe`);
   for (const [, s] of p.body.matchAll(/href="\/([\w-]+)\.html/g)) if (!pages.has(s)) errors.push(`${p.slug}: enlace roto a ${s}.html`);
+  for (const [, s, id] of p.body.matchAll(/href="(?:\/([\w-]+)\.html)?#([\w-]+)"/g)) {
+    if (!(s ? pages.get(s) : p)?.body.includes(`id="${id}"`)) errors.push(`${p.slug}: ancla inexistente ${s ?? ''}#${id}`);
+  }
 }
 if (errors.length) {
   console.error(`Errores:\n- ${errors.join('\n- ')}`);
@@ -81,6 +89,7 @@ write('llms.txt', `${fs.readFileSync(path.join(root, 'src/llms-intro.txt'), 'utf
 ## Páginas
 ${listed.map((p) => `- [${p.nav}](${site.url}${pathOf(p.slug)}): ${p.description}`).join('\n')}
 `);
+write('llms-full.txt', `# ${site.name}: guía completa\n\n${listed.map((p) => `<!-- ${site.url}${pathOf(p.slug)} -->\n${toMarkdown(p.body, site.url)}${p.note ? `\n\n${p.note}` : ''}`).join('\n\n---\n\n')}\n`);
 write('_redirects', [
   `https://destinoyungas.com.ar/* ${site.url}/:splat 301!`,
   `https://www.destinoyungas.com.ar/* ${site.url}/:splat 301!`,
