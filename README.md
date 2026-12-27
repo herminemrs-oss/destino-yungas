@@ -46,7 +46,7 @@ Orden: foto de portada (`clase="foto portada"`), título, ubicación, submenú y
 
 - **Resumen:** bajada, ficha (Temporada, Entrada, Tiempo total, Dificultad, Acceso, Base más cercana; sin contacto) y ¿Es para mí?
 - **Detalles:** la visita, Cómo llegar (con mapa), Dormir y comer, Consejos y Preguntas frecuentes.
-- **Contactos:** contacto y enlaces, guías y hospedajes.
+- **Contactos:** contacto y enlaces, y guías. Los hospedajes van en la página del pueblo base.
 
 Las partes sin contenido se omiten. El submenú queda fijo arriba y lleva directo a cada sección (`#resumen`, `#detalles`, `#contactos`).
 
