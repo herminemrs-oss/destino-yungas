@@ -28,52 +28,20 @@ document.querySelectorAll('.ver-mas').forEach((btn) => btn.addEventListener('cli
   if (top < 0) btn.parentElement.scrollIntoView({ block: 'center' });
 }));
 
-// Pestañas de las páginas de lugar
-const showPanel = (panel, focus) => {
-  const root = panel.closest('main');
-  const tabs = [...root.querySelectorAll('[role="tab"]')];
-  [...root.querySelectorAll('.panel')].forEach((p, i) => {
-    const on = p === panel;
-    p.classList.toggle('activo', on);
-    tabs[i].setAttribute('aria-selected', on);
-    tabs[i].tabIndex = on ? 0 : -1;
-    if (on && focus) tabs[i].focus();
-  });
-};
-document.querySelectorAll('.pestanas').forEach((bar) => {
-  const tabs = [...bar.children];
-  const panels = [...bar.closest('main').querySelectorAll('.panel')];
-  const go = (i, focus) => {
-    showPanel(panels[i], focus);
-    // Si la barra está pegada arriba, el panel nuevo empieza justo debajo.
-    const top = panels[i].getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
-    if (top < 0) scrollBy({ top: top - 24, behavior: 'instant' });
+// Submenú de los lugares: marca la sección que se está leyendo
+document.querySelectorAll('.submenu-pagina').forEach((bar) => {
+  const links = [...bar.children];
+  const parts = links.map((a) => document.getElementById(a.hash.slice(1)));
+  const mark = () => {
+    if (!bar.offsetParent) return;
+    const line = bar.getBoundingClientRect().bottom + 40;
+    const now = Math.max(0, parts.findLastIndex((p) => p.getBoundingClientRect().top <= line));
+    links.forEach((a, i) => a.classList.toggle('actual', i === now));
   };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => go(i));
-    t.addEventListener('keydown', (e) => {
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault();
-      go((to + tabs.length) % tabs.length, true);
-    });
-  });
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
 });
-
-// Un enlace a una sección abre primero la pestaña que la contiene.
-const reveal = (hash) => {
-  const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
-  const panel = target && target.closest('.panel');
-  if (!panel) return;
-  showPanel(panel);
-  target.scrollIntoView();
-};
-addEventListener('hashchange', () => reveal(location.hash));
-document.addEventListener('click', (e) => {
-  const link = e.target.closest('a[href*="#"]');
-  if (link && link.href === location.href) reveal(link.hash);
-});
-reveal(location.hash);
 
 const header = document.querySelector('.site-header');
 const measure = () => { if (!menu.classList.contains('open')) document.documentElement.style.setProperty('--header', `${header.offsetHeight}px`); };

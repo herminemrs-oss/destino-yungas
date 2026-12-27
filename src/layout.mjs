@@ -73,13 +73,13 @@ const withIndex = (html) => {
 ${html}`;
 };
 
-// Pestañas: cada <parte nombre="…"> del texto es un panel. Sin JavaScript, los paneles se leen uno debajo del otro.
-const withTabs = (html) => {
-  const [head, ...parts] = html.split(/^<parte nombre="([^"]+)">\n/m);
-  if (!parts.length) return html;
-  const tabs = parts.filter((_, i) => i % 2 === 0).map((name, i) => ({ name, id: `parte-${name.toLowerCase()}`, html: parts[i * 2 + 1] }));
-  return `${head}<div class="pestanas" role="tablist" aria-label="Secciones">${tabs.map((t, i) => `<button type="button" role="tab" id="tab-${t.id}" aria-controls="${t.id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t.name}</button>`).join('')}</div>
-${tabs.map((t, i) => `<div class="panel${i ? '' : ' activo'}" role="tabpanel" id="${t.id}" aria-labelledby="tab-${t.id}">\n${withIndex(t.html)}</div>`).join('\n')}`;
+// Cada <parte nombre="…"> del texto es una sección; el submenú lleva directo a ella.
+const withParts = (html) => {
+  const [head, ...rest] = html.split(/^<parte nombre="([^"]+)">\n/m);
+  if (!rest.length) return html;
+  const parts = rest.filter((_, i) => i % 2 === 0).map((name, i) => ({ name, id: name.toLowerCase(), html: rest[i * 2 + 1] }));
+  return `${head}<nav class="submenu-pagina" aria-label="En esta página">${parts.map((p, i) => `<a href="#${p.id}"${i ? '' : ' class="actual"'}>${p.name}</a>`).join('')}</nav>
+${parts.map((p) => `<section class="parte" id="${p.id}" aria-label="${p.name}">\n${withIndex(p.html)}</section>`).join('\n')}`;
 };
 
 const jsonLd = (page) => {
@@ -137,7 +137,7 @@ ${seo}
 <a class="skip" href="#contenido">Ir al contenido</a>
 ${header(page, pages)}
 <main class="wrap prose" id="contenido">
-${/<parte |foto portada/.test(page.body) ? '' : breadcrumb(page)}${withIcons(withMore(withTabs(page.body)))}
+${/<parte |foto portada/.test(page.body) ? '' : breadcrumb(page)}${withIcons(withMore(withParts(page.body)))}
 ${related(page, pages)}
 </main>
 ${footer(page, pages)}
