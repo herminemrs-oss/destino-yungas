@@ -4,6 +4,7 @@ import path from 'node:path';
 import { site } from './src/site.mjs';
 import { directory, linkContacts } from './src/contacts.mjs';
 import { map, links, pointsOf, withAccess } from './src/places.mjs';
+import { slugify } from './src/slug.mjs';
 import { toMarkdown } from './src/markdown.mjs';
 import { render, pathOf, esc } from './src/layout.mjs';
 
@@ -39,8 +40,6 @@ function expandPhotos(page) {
   });
   page.image ??= '/img/og.png';
 }
-
-const slugify = (t) => t.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function readPage(file) {
   const slug = path.basename(file, '.html');

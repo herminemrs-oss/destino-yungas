@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { site } from './site.mjs';
+import { slugify } from './slug.mjs';
 
 // Dibujos de Lucide (licencia ISC), uno por título de ficha.
 const icons = JSON.parse(fs.readFileSync(new URL('./data/iconos.json', import.meta.url), 'utf8'));
@@ -77,7 +78,10 @@ ${html}`;
 const withParts = (html) => {
   const [head, ...rest] = html.split(/^<parte nombre="([^"]+)">\n/m);
   if (!rest.length) return html;
-  const parts = rest.filter((_, i) => i % 2 === 0).map((name, i) => ({ name, id: name.toLowerCase(), html: rest[i * 2 + 1] }));
+  const parts = rest.filter((_, i) => i % 2 === 0).map((name, i) => {
+    const id = slugify(name);
+    return { name, id, html: rest[i * 2 + 1].replace(`<h2 id="${id}">`, '<h2>') };
+  });
   return `${head}<nav class="submenu-pagina" aria-label="En esta página">${parts.map((p, i) => `<a href="#${p.id}"${i ? '' : ' class="actual"'}>${p.name}</a>`).join('')}</nav>
 ${parts.map((p) => `<section class="parte" id="${p.id}" aria-label="${p.name}">\n${withIndex(p.html)}</section>`).join('\n')}`;
 };

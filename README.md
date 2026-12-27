@@ -42,13 +42,14 @@ Netlify ejecuta el build y publica `dist/` (ver `netlify.toml`).
 
 ## Modelo de página de lugar
 
-Orden: foto de portada (`clase="foto portada"`), título, ubicación, submenú y tres secciones seguidas. Cada sección empieza con `<parte nombre="…">`, solo en su línea:
+Orden: foto de portada (`clase="foto portada"`), título, ubicación, submenú y cuatro secciones seguidas. Cada sección empieza con `<parte nombre="…">`, solo en su línea:
 
 - **Resumen:** bajada, ficha (Temporada, Entrada, Tiempo total, Dificultad, Acceso, Base más cercana; sin contacto) y ¿Es para mí?
-- **Detalles:** la visita, Cómo llegar (con mapa), Dormir y comer, Consejos y Preguntas frecuentes.
+- **Cómo llegar:** mapa, ruta y transporte.
+- **Detalles:** la visita, Dormir y comer, Consejos y Preguntas frecuentes.
 - **Contactos:** contacto y enlaces, y guías. Los hospedajes van en la página del pueblo base.
 
-Las partes sin contenido se omiten. El submenú queda fijo arriba y lleva directo a cada sección (`#resumen`, `#detalles`, `#contactos`).
+Las partes sin contenido se omiten. El submenú queda fijo arriba y lleva directo a cada sección (`#resumen`, `#como-llegar`, `#detalles`, `#contactos`).
 
 - `<mapa>` y `<enlaces>`, solos en su línea, toman los puntos GPS y los enlaces de `src/data/lugares.json`.
 - Un punto lleva `lat` y `lng`; si todavía no se conocen, `buscar` genera un enlace de búsqueda en Google Maps y el punto no aparece en el mapa. El primer punto es el lugar mismo (se usa en los datos estructurados).

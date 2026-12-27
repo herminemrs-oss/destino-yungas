@@ -137,6 +137,7 @@ td:nth-child(n+5) { min-width: 15rem; }
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.8rem; margin-bottom: 2rem; }
 
 @media (max-width: 800px) {
+  .submenu-pagina { gap: 1.1rem; font-size: 0.95rem; }
   .foto.portada { margin: -1.5rem -1.25rem 1.6rem; }
   .foto.portada img { height: min(48vh, 26rem); border-radius: 0 0 28px 28px; }
   .grid-2 { grid-template-columns: 1fr; }
