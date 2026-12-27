@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/site.mjs';
 import { directory, linkContacts } from './src/contacts.mjs';
-import { map, links, pointsOf } from './src/places.mjs';
+import { map, links, pointsOf, withAccess } from './src/places.mjs';
 import { toMarkdown } from './src/markdown.mjs';
 import { render, pathOf, esc } from './src/layout.mjs';
 
@@ -55,6 +55,7 @@ function readPage(file) {
   page.body = page.body.replace(/^<directorio lugar="([\w-]+)"(?: tipo="(\w+)")?>$/gm, (_, place, type) => directory(place, type));
   if (page.body.includes('<directorio')) errors.push(`${file}: etiqueta <directorio> mal escrita`);
   page.body = page.body.replace(/^<mapa>$/m, () => map(slug)).replace(/^<enlaces>$/m, () => links(slug));
+  page.body = withAccess(page.body, slug);
   page.points = pointsOf(slug);
   page.body = linkContacts(page.body);
   page.body = page.body.replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2 id="${slugify(t)}">${t}</h2>`);

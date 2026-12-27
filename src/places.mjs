@@ -7,6 +7,16 @@ const gmaps = (p) => `https://www.google.com/maps/search/?api=1&amp;query=${p.la
 
 export const pointsOf = (slug) => (data[slug]?.puntos ?? []).map((p, i) => ({ ...p, n: i + 1 })).filter((p) => p.lat);
 
+// Enlace a Google Maps al final de «Acceso»: el lugar mismo o, si no se conoce su punto, el pueblo de salida.
+export function withAccess(html, slug) {
+  if (!html.includes('<dt>Acceso</dt>')) return html;
+  const { salida, puntos } = data[slug] ?? {};
+  const p = salida ?? puntos?.[0];
+  if (!p) throw new Error(`lugares.json: falta el punto de ${slug}`);
+  const text = salida ? `Ver ${esc(p.nombre)}, punto de partida, en Google Maps` : 'Ver en Google Maps';
+  return html.replace(/(<dt>Acceso<\/dt><dd>.*?)<\/dd>/, `$1<br><a href="${gmaps(p)}" rel="noopener">${text}</a></dd>`);
+}
+
 export function map(slug) {
   const points = data[slug]?.puntos;
   if (!points?.length) throw new Error(`lugares.json: faltan los puntos de ${slug}`);

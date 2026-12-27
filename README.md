@@ -52,6 +52,7 @@ Las partes sin contenido se omiten. El submenú queda fijo arriba y lleva direct
 
 - `<mapa>` y `<enlaces>`, solos en su línea, toman los puntos GPS y los enlaces de `src/data/lugares.json`.
 - Un punto lleva `lat` y `lng`; si todavía no se conocen, `buscar` genera un enlace de búsqueda en Google Maps y el punto no aparece en el mapa. El primer punto es el lugar mismo (se usa en los datos estructurados).
+- La ficha agrega sola, en «Acceso», el enlace a Google Maps del primer punto. Si no se conoce el punto del lugar, `salida` indica el pueblo de partida.
 - El mapa usa Leaflet (`src/static/vendor/leaflet`) y OpenStreetMap, sin clave. Coordenadas © colaboradores de OpenStreetMap.
 - Una ficha de ocho datos o más muestra seis y el botón «Ver más» (orden en `src/layout.mjs`). Cada título de ficha necesita su icono en `src/data/iconos.json`.
 - «En esta sección» se genera solo en las secciones con seis títulos o más.

@@ -141,7 +141,7 @@ ${/<parte |foto portada/.test(page.body) ? '' : breadcrumb(page)}${withIcons(wit
 ${related(page, pages)}
 </main>
 ${footer(page, pages)}
-<script src="/js/site.js" defer></script>${page.points.length ? '\n<script src="/js/mapa.js" defer></script>' : ''}
+<script src="/js/site.js" defer></script>${page.body.includes('class="mapa"') ? '\n<script src="/js/mapa.js" defer></script>' : ''}
 </body>
 </html>
 `;

@@ -137,5 +137,73 @@
         "url": "https://eltribunodejujuy.com/informacion-general/2024-12-25-23-58-0-habilitan-el-mangrullo-en-la-reserva-provincial-las-lancitas"
       }
     ]
+  },
+  "san-francisco": {
+    "puntos": [
+      {
+        "nombre": "San Francisco",
+        "lat": -23.62244,
+        "lng": -64.94935
+      }
+    ]
+  },
+  "santa-ana": {
+    "puntos": [
+      {
+        "nombre": "Santa Ana",
+        "lat": -23.35597,
+        "lng": -64.98914
+      }
+    ]
+  },
+  "caspala": {
+    "puntos": [
+      {
+        "nombre": "Caspalá",
+        "lat": -23.36338,
+        "lng": -65.09238
+      }
+    ]
+  },
+  "el-fuerte": {
+    "puntos": [
+      {
+        "nombre": "El Fuerte",
+        "lat": -24.2613,
+        "lng": -64.41573
+      }
+    ]
+  },
+  "ecoportal-de-piedra": {
+    "puntos": [
+      {
+        "nombre": "Ecoportal de Piedra",
+        "lat": -24.09944,
+        "lng": -64.39893
+      }
+    ]
+  },
+  "finca-la-fe": {
+    "puntos": [
+      {
+        "nombre": "Finca La Fé",
+        "lat": -24.31831,
+        "lng": -64.54945
+      }
+    ]
+  },
+  "fuente-del-jaguar": {
+    "salida": {
+      "nombre": "San Francisco",
+      "lat": -23.62244,
+      "lng": -64.94935
+    }
+  },
+  "qhapaq-nan": {
+    "salida": {
+      "nombre": "Santa Ana",
+      "lat": -23.35597,
+      "lng": -64.98914
+    }
   }
 }
